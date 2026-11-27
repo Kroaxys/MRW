@@ -1,7 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", async function () {
-    const apicalls = await fetch("assets/temp.json")
+    const apicalls = await fetch("server/code.php?action=getdata")
     const apijson = await apicalls.json()
+    console.log(apijson)
     console.log(apijson)
     // apicalls.forEach(proj => {
     //     const response = await fetch(`https://api.modrinth.com/v2/project/${proj}`)

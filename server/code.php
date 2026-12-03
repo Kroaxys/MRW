@@ -2,10 +2,14 @@
 
 
 
-if (isset($_GET['action'])){
-    if (isset($_GET['action']) == 'getdata'){
+if (isset($_GET['action'])) {
+    if (isset($_GET['action']) == 'getdata') {
         getData();
     }
+}
+
+if (isset($_POST['register'])) {
+    registerUser();
 }
 
 function getData()
@@ -25,7 +29,7 @@ function getData()
     // $json = json_encode($stmt);
     $array = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $json = json_encode($array);
-    
+
     header('Content-Type: application/json');
     echo $json;
 
@@ -54,4 +58,19 @@ function storedata()
     } catch (PDOException $e) {
         echo "Connection failed: " . $e->getMessage();
     }
+}
+
+function registerUser()
+{
+    $servername = 'localhost';
+    $username = 'soria';
+    $password = '123';
+    $databasename = 'mrw';
+
+    $con = new PDO("mysql:host=$servername;dbname=$databasename", $username, $password);
+    $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+    $sql = "";
+    $stmt = $con->prepare($sql);
+    $stmt->execute();
 }

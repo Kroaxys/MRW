@@ -11,14 +11,14 @@ if (isset($_GET['action'])){
 function getData()
 {
     $servername = 'localhost';
-    $username = '';
-    $password = '';
+    $username = 'soria';
+    $password = '123';
     $databasename = 'mrw';
 
     $con = new PDO("mysql:host=$servername;dbname=$databasename", $username, $password);
     $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    $sql = "SELECT mod_ID FROM `user-content` WHERE user_ID = 0 ";
+    $sql = "SELECT mod_ID FROM `user-content` WHERE user_ID != 2 ";
     $stmt = $con->prepare($sql);
     $stmt->execute();
 

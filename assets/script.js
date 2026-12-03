@@ -2,7 +2,7 @@
 document.addEventListener("DOMContentLoaded", async function () {
     const apicalls = await fetch("server/code.php?action=getdata")
     const apijson = await apicalls.json()
-    console.log(apijson)
+    console.log(apicalls)
     console.log(apijson)
     // apicalls.forEach(proj => {
     //     const response = await fetch(`https://api.modrinth.com/v2/project/${proj}`)
@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     const content = document.getElementById("content");
     for (const proj of apijson) {
 
-        const response = await fetch(`https://api.modrinth.com/v2/project/${proj}`)
+        const response = await fetch(`https://api.modrinth.com/v2/project/${proj.mod_ID}`)
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}`);

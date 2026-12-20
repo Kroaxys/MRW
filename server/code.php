@@ -1,24 +1,25 @@
 <?php
+    //Needed for DB
+    require_once 'credentials.php';
 
-if (isset($_GET['action'])) {
-    if (isset($_GET['action']) == 'getdata') {
-        getData();
-    }
+
+if (isset($_GET['action']) && $_GET['action'] == 'getdata') {
+    getData();
 }
 
 if (isset($_POST['register'])) {
     registerUser();
 }
 
+function getConnection(){
+    $con = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME , DB_USR, DB_PASS);
+    $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    return $con;
+}
+
 function getData()
 {
-    $servername = '';
-    $username = '';
-    $password = '';
-    $databasename = 'mrw';
-
-    $con = new PDO("mysql:host=$servername;dbname=$databasename", $username, $password);
-    $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $con = getConnection();
 
     $sql = "SELECT mod_ID FROM `user-content` WHERE user_ID = 0 ";
     $stmt = $con->prepare($sql);
@@ -40,13 +41,7 @@ function storedata()
 {
     
     try {
-        $servername = '';
-        $username = '';
-        $password = '';
-        $databasename = '';
-
-        $con = new PDO("mysql:host=$servername;dbname=$databasename", $username, $password);
-        $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $con = getConnection();
 
         $user_id = 0;
         $mod_id = "P7dR8mSH";
@@ -61,13 +56,7 @@ function storedata()
 
 function registerUser()
 {
-    $servername = '';
-    $u = '';
-    $p = '';
-    $databasename = '';
-
-    $con = new PDO("mysql:host=$servername;dbname=$databasename", $u, $p);
-    $con->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $con = getConnection();
 
     
     if (isset($_POST['registrar_username']) && isset($_POST['registrar_password'])){
